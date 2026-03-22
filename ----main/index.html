@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>勝手に寄り道メーカー</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    #map {
+      width: 100%;
+      min-height: 520px;
+      height: 100%;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">勝手に寄り道メーカー</p>
+        <h1>目的地までの「いい感じ寄り道」を作ろう</h1>
+        <p class="sub">出発地、目的地、寄り道スポットを入力してルートを見つけよう！スマホでも使えます。</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="card">
+          <h2>1. 住所を入力</h2>
+          <div class="field-grid">
+            <label>
+              出発地
+              <div class="input-group">
+                <input id="start" type="text" placeholder="例: 新宿駅" value="新宿駅" />
+                <button id="getCurrentLocationBtn" class="icon-btn" title="現在位置を取得">📍</button>
+              </div>
+            </label>
+            <label>
+              目的地
+              <input id="end" type="text" placeholder="例: 東京タワー" value="東京タワー" />
+            </label>
+          </div>
+          <div class="field-grid">
+            <label class="full">移動手段
+              <select id="transportationMode">
+                <option value="driving">🚗 車</option>
+                <option value="cycling">🚴 自転車</option>
+                <option value="walking">🚶 徒歩</option>
+              </select>
+            </label>
+          </div>
+          <div class="field-grid">
+            <label class="full">寄り道に使いたい時間
+              <select id="detourTime">
+                <option value="0">寄り道なし (0分)</option>
+                <option value="30" selected>30分</option>
+                <option value="60">1時間</option>
+                <option value="120">2時間</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="routeBtn" class="primary">寄り道コースを作成</button>
+          </div>
+          <div class="search-card">
+            <h3>寄り道候補を検索</h3>
+            <div class="field-grid">
+              <label class="full">チェーン店から選ぶ
+                <select id="chainSelect">
+                  <option value="">--- チェーン店を選択 ---</option>
+                  <option value="スターバックス">スターバックス</option>
+                  <option value="タリーズコーヒー">タリーズコーヒー</option>
+                  <option value="ドトールコーヒー">ドトールコーヒー</option>
+                  <option value="マクドナルド">マクドナルド</option>
+                  <option value="モスバーガー">モスバーガー</option>
+                  <option value="ロイヤルホスト">ロイヤルホスト</option>
+                  <option value="吉野家">吉野家</option>
+                  <option value="松屋">松屋</option>
+                  <option value="セブンイレブン">セブンイレブン</option>
+                  <option value="ローソン">ローソン</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-grid">
+              <label class="full">またはキーワードで検索
+                <input id="placeQuery" type="text" placeholder="例: 美味しいカフェ" value="カフェ" />
+              </label>
+            </div>
+            <div class="actions">
+              <button id="findPlaceBtn" class="secondary">寄り道候補を探す</button>
+            </div>
+            <div id="placesList" class="places-list"></div>
+          </div>
+          <div id="status" class="status"></div>
+        </div>
+
+        <div class="card"> 
+          <h2>寄り道スポット</h2>
+          <ul id="waypointsList" class="waypoint-list"></ul>
+        </div>
+      </section>
+
+      <section class="map-card">
+        <div id="map"></div>
+        <div class="route-summary" id="routeSummary"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
